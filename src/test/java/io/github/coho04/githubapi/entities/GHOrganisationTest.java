@@ -19,6 +19,7 @@ import org.mockito.Mockito;
 import java.net.HttpURLConnection;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
@@ -346,7 +347,7 @@ class GHOrganisationTest extends TestBase {
     @Test
     void testFindRepositoryByName() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONObject().put("name", "test-repo").put("topics", new JSONArray(List.of("test1", "test2"))).toString();
+            String response = new JSONObject().put("name", "test-repo").put("topics", new JSONArray(Arrays.asList("test1", "test2"))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString())).thenReturn(response);
 
             GHRepository repo = organisation.findRepositoryByName("test-repo");
@@ -358,7 +359,7 @@ class GHOrganisationTest extends TestBase {
     @Test
     void testGetRepositories() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONArray(List.of(new JSONObject().put("name", "repo1").put("topics", new JSONArray(List.of("test1", "test2"))), new JSONObject().put("name", "repo2").put("topics", new JSONArray(List.of("test1", "test2"))))).toString();
+            String response = new JSONArray(Arrays.asList(new JSONObject().put("name", "repo1").put("topics", new JSONArray(Arrays.asList("test1", "test2"))), new JSONObject().put("name", "repo2").put("topics", new JSONArray(Arrays.asList("test1", "test2"))))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString())).thenReturn(new String[]{response, null});
 
             List<GHRepository> repos = organisation.getRepositories();
@@ -370,7 +371,7 @@ class GHOrganisationTest extends TestBase {
     @Test
     void testGetTeams() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONArray(List.of(new JSONObject().put("name", "team1"), new JSONObject().put("name", "team2"))).toString();
+            String response = new JSONArray(Arrays.asList(new JSONObject().put("name", "team1"), new JSONObject().put("name", "team2"))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString())).thenReturn(new String[]{response, null});
 
             List<GHTeam> teams = organisation.getTeams();
@@ -413,7 +414,7 @@ class GHOrganisationTest extends TestBase {
     @Test
     void testListMembers() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONArray(List.of(new JSONObject().put("login", "user1"), new JSONObject().put("login", "user2"))).toString();
+            String response = new JSONArray(Arrays.asList(new JSONObject().put("login", "user1"), new JSONObject().put("login", "user2"))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString())).thenReturn(new String[]{response, null});
 
             List<GHUser> members = organisation.listMembers();
@@ -425,7 +426,7 @@ class GHOrganisationTest extends TestBase {
     @Test
     void testListEvents() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONArray(List.of(new JSONObject().put("type", "event1"), new JSONObject().put("type", "event2"))).toString();
+            String response = new JSONArray(Arrays.asList(new JSONObject().put("type", "event1"), new JSONObject().put("type", "event2"))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString())).thenReturn(new String[]{response, null});
 
             List<GHEvent> events = organisation.listEvents();
@@ -437,7 +438,7 @@ class GHOrganisationTest extends TestBase {
     @Test
     void testListRepositories() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONArray(List.of(new JSONObject().put("name", "repo1").put("topics", new JSONArray(List.of("test1", "test2"))), new JSONObject().put("name", "repo2").put("topics", new JSONArray(List.of("test1", "test2"))))).toString();
+            String response = new JSONArray(Arrays.asList(new JSONObject().put("name", "repo1").put("topics", new JSONArray(Arrays.asList("test1", "test2"))), new JSONObject().put("name", "repo2").put("topics", new JSONArray(Arrays.asList("test1", "test2"))))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString())).thenReturn(new String[]{response, null});
 
             List<GHRepository> repos = organisation.getRepositories();
@@ -489,7 +490,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(repositories);
             assertEquals(1, repositories.size());
-            assertEquals("repo1", repositories.getFirst().getName());
+            assertEquals("repo1", repositories.get(0).getName());
         }
     }
 
@@ -522,7 +523,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(variables);
             assertEquals(1, variables.size());
-            assertEquals("variable1", variables.getFirst().getName());
+            assertEquals("variable1", variables.get(0).getName());
         }
     }
 
@@ -557,7 +558,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(repositories);
             assertEquals(1, repositories.size());
-            assertEquals("repo1", repositories.getFirst().getName());
+            assertEquals("repo1", repositories.get(0).getName());
         }
     }
 
@@ -576,7 +577,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(packages);
             assertEquals(1, packages.size());
-            assertEquals("docker_conflict1", packages.getFirst().getName());
+            assertEquals("docker_conflict1", packages.get(0).getName());
         }
     }
 
@@ -594,7 +595,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(packages);
             assertEquals(1, packages.size());
-            assertEquals("package1", packages.getFirst().getName());
+            assertEquals("package1", packages.get(0).getName());
         }
     }
 
@@ -627,7 +628,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(alerts);
             assertEquals(1, alerts.size());
-            assertEquals(3, alerts.getFirst().getNumber());
+            assertEquals(3, alerts.get(0).getNumber());
         }
     }
 
@@ -676,9 +677,9 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(caches);
             assertEquals(1, caches.size());
-            assertEquals("repo1", caches.getFirst().getFullName());
-            assertEquals(1024, caches.getFirst().getActiveCachesSizeInBytes());
-            assertEquals(5, caches.getFirst().getActiveCachesCount());
+            assertEquals("repo1", caches.get(0).getFullName());
+            assertEquals(1024, caches.get(0).getActiveCachesSizeInBytes());
+            assertEquals(5, caches.get(0).getActiveCachesCount());
         }
     }
 
@@ -699,7 +700,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(secrets);
             assertEquals(1, secrets.size());
-            assertEquals("secret1", secrets.getFirst().getName());
+            assertEquals("secret1", secrets.get(0).getName());
         }
     }
 
@@ -734,7 +735,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(hooks);
             assertEquals(1, hooks.size());
-            assertEquals(1, hooks.getFirst().getId());
+            assertEquals(1, hooks.get(0).getId());
         }
     }
 
@@ -774,13 +775,13 @@ class GHOrganisationTest extends TestBase {
             // Mocking getRepositories to return a list with one repository
             GHRepository repository = Mockito.mock(GHRepository.class);
             Mockito.when(repository.hasPullRequestsWithState(GHState.OPEN)).thenReturn(true);
-            doReturn(List.of(repository)).when(organisation).getRepositories();
+            doReturn(Arrays.asList(repository)).when(organisation).getRepositories();
 
             List<GHRepository> reposWithOpenPRs = organisation.getRepositorysWithOpenPullRequests();
 
             assertNotNull(reposWithOpenPRs);
             assertEquals(1, reposWithOpenPRs.size());
-            assertEquals(repository, reposWithOpenPRs.getFirst());
+            assertEquals(repository, reposWithOpenPRs.get(0));
         }
     }
 
@@ -799,7 +800,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(projects);
             assertEquals(1, projects.size());
-            assertEquals(1, projects.getFirst().getId());
+            assertEquals(1, projects.get(0).getId());
         }
     }
 
@@ -819,7 +820,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(publicMembers);
             assertEquals(1, publicMembers.size());
-            assertEquals("user1", publicMembers.getFirst().getLogin());
+            assertEquals("user1", publicMembers.get(0).getLogin());
         }
     }
 
@@ -838,7 +839,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(collaborators);
             assertEquals(1, collaborators.size());
-            assertEquals("collab1", collaborators.getFirst().getLogin());
+            assertEquals("collab1", collaborators.get(0).getLogin());
         }
     }
 
@@ -873,7 +874,7 @@ class GHOrganisationTest extends TestBase {
 
             assertNotNull(teams);
             assertEquals(1, teams.size());
-            assertEquals("team_slug", teams.getFirst().getSlug());
+            assertEquals("team_slug", teams.get(0).getSlug());
         }
     }
 
@@ -972,13 +973,13 @@ class GHOrganisationTest extends TestBase {
 
             // Spy the real organisation to mock getRepositories method
             GHOrganisation organisationSpy = Mockito.spy(organisation);
-            doReturn(List.of(repositoryWithOpenPRs, repositoryWithoutOpenPRs)).when(organisationSpy).getRepositories();
+            doReturn(Arrays.asList(repositoryWithOpenPRs, repositoryWithoutOpenPRs)).when(organisationSpy).getRepositories();
 
             List<GHRepository> reposWithOpenPRs = organisationSpy.getPullRequests();
 
             assertNotNull(reposWithOpenPRs);
             assertEquals(1, reposWithOpenPRs.size());
-            assertEquals(repositoryWithOpenPRs, reposWithOpenPRs.getFirst());
+            assertEquals(repositoryWithOpenPRs, reposWithOpenPRs.get(0));
         }
     }
 
@@ -1055,7 +1056,7 @@ class GHOrganisationTest extends TestBase {
     void shouldAddMember() {
         String email = "test@example.com";
         GHRole role = GHRole.ADMIN;
-        List<Integer> teamIds = List.of(1, 2, 3);
+        List<Integer> teamIds = Arrays.asList(1, 2, 3);
         String url = "https://api.github.com/orgs/testorg/invitations";
         JSONObject expectedPayload = new JSONObject();
         expectedPayload.put("email", email);

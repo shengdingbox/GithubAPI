@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,7 +20,7 @@ class HttpsCertificateTest {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("state", "active");
         jsonObject.put("description", "Certificate is active and valid.");
-        jsonObject.put("domains", new JSONArray(List.of("example.com", "www.example.com")));
+        jsonObject.put("domains", new JSONArray(Arrays.asList("example.com", "www.example.com")));
         jsonObject.put("expires_at", OffsetDateTime.now().toString());
 
         certificate = new HttpsCertificate(jsonObject);

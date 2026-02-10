@@ -84,7 +84,7 @@ public class GHTeamBuilder extends GHBase {
      * @return the GHTeamBuilder instance
      */
     public GHTeamBuilder setMaintainers(List<String> maintainers) {
-        this.maintainers = List.copyOf(maintainers);
+        this.maintainers = maintainers != null ? java.util.Collections.unmodifiableList(new java.util.ArrayList<>(maintainers)) : null;
         return this;
     }
 
@@ -139,7 +139,7 @@ public class GHTeamBuilder extends GHBase {
      * @return the GHTeamBuilder instance
      */
     public GHTeamBuilder setRepoNames(List<String> repoNames) {
-        this.repoNames = List.copyOf(repoNames);
+        this.repoNames = repoNames != null ? java.util.Collections.unmodifiableList(new java.util.ArrayList<>(repoNames)) : null;
         return this;
     }
 

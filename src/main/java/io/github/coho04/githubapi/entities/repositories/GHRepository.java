@@ -1093,7 +1093,7 @@ public class GHRepository extends ClassBase {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("names", new JSONArray(topics));
         sendPutRequest(getUrl() + "/topics", github.getToken(), jsonObject);
-        this.topics = List.copyOf(topics);
+        this.topics = new ArrayList<>(topics);
     }
 
     /**

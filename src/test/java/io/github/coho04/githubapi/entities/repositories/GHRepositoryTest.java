@@ -20,6 +20,7 @@ import org.mockito.MockedStatic;
 import java.time.OffsetDateTime;
 import java.util.Collections;
 import java.util.List;
+import java.util.Arrays;
 import java.util.Map;
 
 import static org.mockito.ArgumentMatchers.*;
@@ -55,7 +56,7 @@ class GHRepositoryTest extends TestBase {
         jsonObject.put("language", "Java");
         jsonObject.put("default_branch", "main");
         jsonObject.put("url", "https://api.github.com/repos/test/repo");
-        jsonObject.put("topics", new JSONArray(List.of("topic1", "topic2")));
+        jsonObject.put("topics", new JSONArray(Arrays.asList("topic1", "topic2")));
 
         jsonObject.put("issue_comment_url", "expected_issue_comment_url");
         jsonObject.put("archive_url", "expected_archive_url");
@@ -210,7 +211,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject main = new JSONObject().put("name", "main").put("commit", new JSONObject());
             JSONObject master = new JSONObject().put("name", "master").put("commit", new JSONObject());
-            String response = new JSONArray(List.of(main, master)).toString();
+            String response = new JSONArray(Arrays.asList(main, master)).toString();
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenAnswer(invocation -> {
@@ -248,28 +249,28 @@ class GHRepositoryTest extends TestBase {
     @Test
     void testGetContributors() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONArray(List.of(new JSONObject().put("login", "contributor1"))).toString();
+            String response = new JSONArray(Arrays.asList(new JSONObject().put("login", "contributor1"))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
 
             List<GHUser> contributors = repository.getContributors();
             assertNotNull(contributors);
             assertFalse(contributors.isEmpty());
-            assertEquals("contributor1", contributors.getFirst().getLogin());
+            assertEquals("contributor1", contributors.get(0).getLogin());
         }
     }
 
     @Test
     void testGetIssues() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONArray(List.of(new JSONObject().put("title", "Issue 1"))).toString();
+            String response = new JSONArray(Arrays.asList(new JSONObject().put("title", "Issue 1"))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
 
             List<GHIssue> issues = repository.getIssues();
             assertNotNull(issues);
             assertFalse(issues.isEmpty());
-            assertEquals("Issue 1", issues.getFirst().getTitle());
+            assertEquals("Issue 1", issues.get(0).getTitle());
         }
     }
 
@@ -304,14 +305,14 @@ class GHRepositoryTest extends TestBase {
     @Test
     void testGetAllFilenames() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONArray(List.of(new JSONObject().put("type", "file").put("name", "file1.txt"))).toString();
+            String response = new JSONArray(Arrays.asList(new JSONObject().put("type", "file").put("name", "file1.txt"))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString()))
                     .thenReturn(new String[]{response, null});
 
             List<String> filenames = repository.getAllFilenames();
             assertNotNull(filenames);
             assertFalse(filenames.isEmpty());
-            assertEquals("file1.txt", filenames.getFirst());
+            assertEquals("file1.txt", filenames.get(0));
         }
     }
 
@@ -350,7 +351,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject pr1 = new JSONObject().put("id", 1).put("state", "open").put("user", setupUser().toJSONObject());
             JSONObject pr2 = new JSONObject().put("id", 2).put("state", "closed").put("user", setupUser().toJSONObject());
-            String response = new JSONArray(List.of(pr1, pr2)).toString();
+            String response = new JSONArray(Arrays.asList(pr1, pr2)).toString();
 
             String[] responseAndLink = {response, null};
 
@@ -368,7 +369,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject pr1 = new JSONObject().put("id", 1).put("state", "open").put("user", setupUser().toJSONObject());
             JSONObject pr2 = new JSONObject().put("id", 2).put("state", "closed").put("user", setupUser().toJSONObject());
-            String response = new JSONArray(List.of(pr1, pr2)).toString();
+            String response = new JSONArray(Arrays.asList(pr1, pr2)).toString();
             String[] responseAndLink = {response, null};
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString()))
@@ -384,7 +385,7 @@ class GHRepositoryTest extends TestBase {
     @Test
     void updateTopicsIsValid() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            List<String> topics = List.of("java", "github");
+            List<String> topics = Arrays.asList("java", "github");
             String expectedUrl = "https://api.github.com/repos/test/repo/topics"; // Adjust to your actual URL
             String token = "test_token"; // The token being used in your code
             JSONObject expectedRequestBody = new JSONObject();
@@ -471,7 +472,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject event1 = new JSONObject().put("id", "1");
             JSONObject event2 = new JSONObject().put("id", "2");
-            String response = new JSONArray(List.of(event1, event2)).toString();
+            String response = new JSONArray(Arrays.asList(event1, event2)).toString();
             String[] responseAndLink = {response, null};
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString()))
@@ -494,7 +495,7 @@ class GHRepositoryTest extends TestBase {
             workflowRun.put("head_sha", "123456");
             JSONObject artifact1 = new JSONObject().put("id", "1").put("workflow_run", workflowRun);
             JSONObject artifact2 = new JSONObject().put("id", "2").put("workflow_run", workflowRun);
-            String response = new JSONArray(List.of(artifact1, artifact2)).toString();
+            String response = new JSONArray(Arrays.asList(artifact1, artifact2)).toString();
             String[] responseAndLink = {response, null};
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString()))
@@ -556,7 +557,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject cache1 = new JSONObject().put("id", "1");
             JSONObject cache2 = new JSONObject().put("id", "2");
-            String response = new JSONArray(List.of(cache1, cache2)).toString();
+            String response = new JSONArray(Arrays.asList(cache1, cache2)).toString();
             String[] responseAndLink = {response, null};
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequestWithLinkHeader(anyString(), anyString()))
@@ -599,7 +600,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject secret1 = new JSONObject().put("name", "secret1");
             JSONObject secret2 = new JSONObject().put("name", "secret2");
-            String response = new JSONObject().put("secrets", new JSONArray(List.of(secret1, secret2))).toString();
+            String response = new JSONObject().put("secrets", new JSONArray(Arrays.asList(secret1, secret2))).toString();
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
@@ -615,7 +616,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject secret1 = new JSONObject().put("name", "secret1");
             JSONObject secret2 = new JSONObject().put("name", "secret2");
-            String response = new JSONObject().put("secrets", new JSONArray(List.of(secret1, secret2))).toString();
+            String response = new JSONObject().put("secrets", new JSONArray(Arrays.asList(secret1, secret2))).toString();
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
@@ -661,7 +662,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject secret1 = new JSONObject().put("name", "secret1");
             JSONObject secret2 = new JSONObject().put("name", "secret2");
-            String response = new JSONObject().put("secrets", new JSONArray(List.of(secret1, secret2))).toString();
+            String response = new JSONObject().put("secrets", new JSONArray(Arrays.asList(secret1, secret2))).toString();
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
@@ -707,7 +708,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject variable1 = new JSONObject().put("name", "variable1");
             JSONObject variable2 = new JSONObject().put("name", "variable2");
-            String response = new JSONObject().put("secrets", new JSONArray(List.of(variable1, variable2))).toString();
+            String response = new JSONObject().put("secrets", new JSONArray(Arrays.asList(variable1, variable2))).toString();
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
@@ -723,7 +724,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject variable1 = new JSONObject().put("name", "variable1");
             JSONObject variable2 = new JSONObject().put("name", "variable2");
-            String response = new JSONObject().put("variables", new JSONArray(List.of(variable1, variable2))).toString();
+            String response = new JSONObject().put("variables", new JSONArray(Arrays.asList(variable1, variable2))).toString();
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
@@ -755,7 +756,7 @@ class GHRepositoryTest extends TestBase {
             JSONObject variable1 = new JSONObject().put("name", "variable1");
             JSONObject variable2 = new JSONObject().put("name", "variable2");
             String response = new JSONObject()
-                    .put("variables", new JSONArray(List.of(variable1, variable2)))
+                    .put("variables", new JSONArray(Arrays.asList(variable1, variable2)))
                     .toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
@@ -800,7 +801,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject job1 = new JSONObject().put("id", "1");
             JSONObject job2 = new JSONObject().put("id", "2");
-            String response = new JSONObject().put("jobs", new JSONArray(List.of(job1, job2))).toString();
+            String response = new JSONObject().put("jobs", new JSONArray(Arrays.asList(job1, job2))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
 
@@ -815,7 +816,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject job1 = new JSONObject().put("id", "1");
             JSONObject job2 = new JSONObject().put("id", "2");
-            String response = new JSONObject().put("jobs", new JSONArray(List.of(job1, job2))).toString();
+            String response = new JSONObject().put("jobs", new JSONArray(Arrays.asList(job1, job2))).toString();
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
@@ -846,7 +847,7 @@ class GHRepositoryTest extends TestBase {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
             JSONObject file1 = new JSONObject().put("name", "file1.txt");
             JSONObject file2 = new JSONObject().put("name", "file2.txt");
-            String response = new JSONArray(List.of(file1, file2)).toString();
+            String response = new JSONArray(Arrays.asList(file1, file2)).toString();
 
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), anyString()))
                     .thenReturn(response);
@@ -1267,8 +1268,8 @@ class GHRepositoryTest extends TestBase {
 
             assertNotNull(files);
             assertEquals(1, files.size());
-            assertEquals("file1.txt", files.getFirst().getName());
-            assertEquals("Hello world", files.getFirst().getContent());
+            assertEquals("file1.txt", files.get(0).getName());
+            assertEquals("Hello world", files.get(0).getContent());
         }
     }
 
@@ -1295,8 +1296,8 @@ class GHRepositoryTest extends TestBase {
 
             assertNotNull(files);
             assertEquals(1, files.size());
-            assertEquals("dir1", files.getFirst().getName());
-            assertNull(files.getFirst().getContent());
+            assertEquals("dir1", files.get(0).getName());
+            assertNull(files.get(0).getContent());
         }
     }
 }

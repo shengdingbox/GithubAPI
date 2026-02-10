@@ -13,6 +13,7 @@ import org.mockito.Mockito;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Arrays;
 import java.util.Random;
 
 public class TestBase {
@@ -117,7 +118,7 @@ public class TestBase {
                 .put("language", "Java")
                 .put("default_branch", "main")
                 .put("url", "https://api.github.com/repos/test/repo")
-                .put("topics", new JSONArray(List.of("topic1", "topic2")))
+                .put("topics", new JSONArray(Arrays.asList("topic1", "topic2")))
                 .put("issue_comment_url", "expected_issue_comment_url")
                 .put("archive_url", "expected_archive_url")
                 .put("labels_url", "expected_labels_url")

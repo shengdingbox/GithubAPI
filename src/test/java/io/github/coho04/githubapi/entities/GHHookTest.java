@@ -6,7 +6,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.OffsetDateTime;
-import java.util.List;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -22,7 +23,7 @@ class GHHookTest {
         jsonObject.put("ping_url", "https://github.com/hook/1/ping");
         jsonObject.put("deliveries_url", "https://github.com/hook/1/deliveries");
         jsonObject.put("name", "Hook1");
-        jsonObject.put("events", new JSONArray(List.of("event1", "event2")));
+        jsonObject.put("events", new JSONArray(Arrays.asList("event1", "event2")));
         jsonObject.put("active", true);
         jsonObject.put("config", new JSONObject().put("url", "https://github.com/hook/1/config"));
         jsonObject.put("updated_at", "2022-01-01T00:00:00Z");
@@ -87,7 +88,7 @@ class GHHookTest {
 
     @Test
     void shouldReturnCorrectEvents() {
-        assertEquals(jsonObject.getJSONArray("events").toList().stream().map(Object::toString).toList(), new GHHook(jsonObject).getEvents());
+        assertEquals(jsonObject.getJSONArray("events").toList().stream().map(Object::toString).collect(Collectors.toList()), new GHHook(jsonObject).getEvents());
     }
 
     @Test

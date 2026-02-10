@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,9 +26,9 @@ class GHWorkflowJobTest {
         jsonObject.put("started_at", OffsetDateTime.now().toString());
         jsonObject.put("completed_at", OffsetDateTime.now().toString());
         jsonObject.put("name", "Test Workflow Job");
-        jsonObject.put("steps", new JSONArray(List.of(new JSONObject().put("name", "Step 1"))));
+        jsonObject.put("steps", new JSONArray(Arrays.asList(new JSONObject().put("name", "Step 1"))));
         jsonObject.put("check_run_url", "https://api.github.com/repos/test/repo/check-runs/456");
-        jsonObject.put("labels", new JSONArray(List.of("label1", "label2")));
+        jsonObject.put("labels", new JSONArray(Arrays.asList("label1", "label2")));
         jsonObject.put("runner_id", 789);
         jsonObject.put("runner_name", "test-runner");
         jsonObject.put("runner_group_id", 101112);
@@ -82,7 +83,7 @@ class GHWorkflowJobTest {
     void testGetSteps() {
         assertNotNull(workflowJob.getSteps());
         assertEquals(1, workflowJob.getSteps().size());
-        assertEquals("Step 1", workflowJob.getSteps().getFirst().getName());
+        assertEquals("Step 1", workflowJob.getSteps().get(0).getName());
     }
 
     @Test

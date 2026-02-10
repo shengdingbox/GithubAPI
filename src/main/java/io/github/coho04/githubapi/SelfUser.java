@@ -12,6 +12,7 @@ import io.github.coho04.githubapi.bases.GHBase;
 import org.json.JSONObject;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * This class represents a GitHub user.
@@ -123,7 +124,7 @@ public class SelfUser extends GHUser {
      * @return a list of repositories created by the user
      */
     public List<GHRepository> listCreatedRepositories() {
-        return fetchPaginatedData(GHBase.getBaseUrl(), "/user/repos", jsonObject -> new GHRepository(jsonObject, github), github.getToken()).stream().filter(repo -> repo.getOwner().getLogin().equals(this.getLogin())).toList();
+        return fetchPaginatedData(GHBase.getBaseUrl(), "/user/repos", jsonObject -> new GHRepository(jsonObject, github), github.getToken()).stream().filter(repo -> repo.getOwner().getLogin().equals(this.getLogin())).collect(Collectors.toList());
     }
 
     /**

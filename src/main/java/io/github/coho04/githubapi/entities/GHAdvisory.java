@@ -7,6 +7,7 @@ import org.json.JSONObject;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Represents a GitHub Security Advisory.
@@ -54,7 +55,7 @@ public class GHAdvisory extends GHBase {
         this.type = getStringOrNull(jsonObject, "type");
         this.severity = getStringOrNull(jsonObject, "severity");
         this.sourceCodeLocation = getStringOrNull(jsonObject, "source_code_location");
-        this.identifiers = getArrayOrNull(jsonObject, "identifiers", JSONObject::new).stream().toList();
+        this.identifiers = getArrayOrNull(jsonObject, "identifiers", JSONObject::new).stream().collect(Collectors.toList());
         this.references = getJSONArrayToStringList(jsonObject, "references");
         this.publishedAt = getLocalDateOrNull(jsonObject, "published_at");
         this.updatedAt = getLocalDateOrNull(jsonObject, "updated_at");

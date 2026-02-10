@@ -11,6 +11,7 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
 import java.util.List;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -87,7 +88,7 @@ class GHUserTest {
     @Test
     void testFindRepositoryByName() {
         try (MockedStatic<HttpRequestHelper> mockedStatic = Mockito.mockStatic(HttpRequestHelper.class)) {
-            String response = new JSONObject().put("name", "test-repo").put("topics", new JSONArray(List.of("test1", "test2"))).toString();
+            String response = new JSONObject().put("name", "test-repo").put("topics", new JSONArray(Arrays.asList("test1", "test2"))).toString();
             mockedStatic.when(() -> HttpRequestHelper.sendGetRequest(anyString(), eq("test_token"))).thenReturn(response);
 
             GHRepository repo = user.findRepositoryByName("test-repo");
@@ -107,7 +108,7 @@ class GHUserTest {
             List<GHUser> followers = user.getFollowers();
             assertNotNull(followers);
             assertEquals(1, followers.size());
-            assertEquals("follower1", followers.getFirst().getLogin());
+            assertEquals("follower1", followers.get(0).getLogin());
         }
     }
 
@@ -122,7 +123,7 @@ class GHUserTest {
             List<GHUser> following = user.getFollowing();
             assertNotNull(following);
             assertEquals(1, following.size());
-            assertEquals("following1", following.getFirst().getLogin());
+            assertEquals("following1", following.get(0).getLogin());
         }
     }
 
@@ -137,7 +138,7 @@ class GHUserTest {
             List<GHPublicKey> publicKeys = user.getPublicKeys();
             assertNotNull(publicKeys);
             assertEquals(1, publicKeys.size());
-            assertEquals("key1", publicKeys.getFirst().getKeyId());
+            assertEquals("key1", publicKeys.get(0).getKeyId());
         }
     }
 
@@ -156,7 +157,7 @@ class GHUserTest {
 
             assertNotNull(repos);
             assertEquals(1, repos.size());
-            assertEquals("repo1", repos.getFirst().getName());
+            assertEquals("repo1", repos.get(0).getName());
         }
     }
 

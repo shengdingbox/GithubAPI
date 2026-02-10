@@ -10,8 +10,8 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 
-import java.util.Arrays;
 import java.util.List;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -85,7 +85,7 @@ class GHHookBuilderTest {
 
     @Test
     void testAddEvent() {
-        List<String> events = List.of("push");
+        List<String> events = Arrays.asList("push");
         builder.setEvents(events);
         builder.addEvent("pull_request");
         assertEquals(Arrays.asList("push", "pull_request"), builder.getEvents());

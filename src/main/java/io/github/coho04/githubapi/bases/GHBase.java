@@ -78,7 +78,7 @@ public class GHBase implements JSONHelper, HttpRequestInterface {
      */
     protected <T> List<T> fetchPaginatedData(String url, String endpoint, Function<JSONObject, T> mapper, String token) {
         List<T> result = new ArrayList<>();
-        url = Objects.requireNonNullElseGet(url, GHBase::getBaseUrl) + endpoint + "?per_page=100";
+        url = (url != null ? url : getBaseUrl()) + endpoint + "?per_page=100";
         while (url != null) {
             String[] responseAndLink = sendGetRequestWithLinkHeader(url, token);
             String response = responseAndLink[0];
@@ -120,7 +120,7 @@ public class GHBase implements JSONHelper, HttpRequestInterface {
      */
     protected <T> List<T> fetchArrayData(String url, String endpoint, Function<JSONObject, T> mapper, String token, String entryPoint) {
         List<T> result = new ArrayList<>();
-        url = Objects.requireNonNullElseGet(url, GHBase::getBaseUrl) + endpoint;
+        url = (url != null ? url : getBaseUrl()) + endpoint;
         String response = sendGetRequest(url, token);
         if (response != null) {
             JSONObject json = new JSONObject(response);

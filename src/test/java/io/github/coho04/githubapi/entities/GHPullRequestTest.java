@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
@@ -38,16 +39,16 @@ class GHPullRequestTest extends TestBase {
         jsonObject.put("title", "Amazing new feature");
         jsonObject.put("user", new JSONObject().put("login", "octocat"));
         jsonObject.put("body", "Please pull these awesome changes");
-        jsonObject.put("labels", new JSONArray(List.of(new JSONObject().put("name", "bug"))));
+        jsonObject.put("labels", new JSONArray(Arrays.asList(new JSONObject().put("name", "bug"))));
         jsonObject.put("active_lock_reason", "too heated");
         jsonObject.put("created_at", OffsetDateTime.now().toString());
         jsonObject.put("updated_at", OffsetDateTime.now().toString());
         jsonObject.put("closed_at", JSONObject.NULL);
         jsonObject.put("merged_at", JSONObject.NULL);
         jsonObject.put("merge_commit_sha", "e5bd3914e2e596debea16f433f57875b5b90bcd6");
-        jsonObject.put("assignees", new JSONArray(List.of(new JSONObject().put("login", "octocat"))));
-        jsonObject.put("requested_reviewers", new JSONArray(List.of(new JSONObject().put("login", "octocat"))));
-        jsonObject.put("requested_teams", new JSONArray(List.of(new JSONObject().put("login", "octocat"))));
+        jsonObject.put("assignees", new JSONArray(Arrays.asList(new JSONObject().put("login", "octocat"))));
+        jsonObject.put("requested_reviewers", new JSONArray(Arrays.asList(new JSONObject().put("login", "octocat"))));
+        jsonObject.put("requested_teams", new JSONArray(Arrays.asList(new JSONObject().put("login", "octocat"))));
         jsonObject.put("author_association", "OWNER");
         jsonObject.put("auto_merge", JSONObject.NULL);
         jsonObject.put("draft", false);
@@ -115,7 +116,7 @@ class GHPullRequestTest extends TestBase {
     void testGetLabels() {
         assertNotNull(pullRequest.getLabels());
         assertFalse(pullRequest.getLabels().isEmpty());
-        assertEquals("bug", pullRequest.getLabels().getFirst().getName());
+        assertEquals("bug", pullRequest.getLabels().get(0).getName());
     }
 
     @Test
@@ -132,21 +133,21 @@ class GHPullRequestTest extends TestBase {
     void testGetAssignees() {
         assertNotNull(pullRequest.getAssignees());
         assertFalse(pullRequest.getAssignees().isEmpty());
-        assertEquals("octocat", pullRequest.getAssignees().getFirst().getLogin());
+        assertEquals("octocat", pullRequest.getAssignees().get(0).getLogin());
     }
 
     @Test
     void testGetRequestedTeams() {
         assertNotNull(pullRequest.getRequestedTeams());
         assertFalse(pullRequest.getRequestedTeams().isEmpty());
-        assertEquals("octocat", pullRequest.getRequestedTeams().getFirst().getLogin());
+        assertEquals("octocat", pullRequest.getRequestedTeams().get(0).getLogin());
     }
 
     @Test
     void testGetRequestedReviewers() {
         assertNotNull(pullRequest.getRequestedReviewers());
         assertFalse(pullRequest.getRequestedReviewers().isEmpty());
-        assertEquals("octocat", pullRequest.getRequestedReviewers().getFirst().getLogin());
+        assertEquals("octocat", pullRequest.getRequestedReviewers().get(0).getLogin());
     }
 
     @Test

@@ -40,7 +40,7 @@ class SelfUserTest extends TestBase {
             List<GHIssue> issues = new SelfUser(new Github("test_token"), new JSONObject()).getIssues();
             assertNotNull(issues);
             assertEquals(1, issues.size());
-            assertEquals("issue1", issues.getFirst().getTitle());
+            assertEquals("issue1", issues.get(0).getTitle());
         }
     }
 
@@ -60,7 +60,7 @@ class SelfUserTest extends TestBase {
             List<GHUser> blockedUsers = selfUser.getBlockedUsers();
             assertNotNull(blockedUsers);
             assertEquals(1, blockedUsers.size());
-            assertEquals("blockedUser", blockedUsers.getFirst().getLogin());
+            assertEquals("blockedUser", blockedUsers.get(0).getLogin());
         }
     }
 
@@ -158,7 +158,7 @@ class SelfUserTest extends TestBase {
             List<GHRepository> repos = selfUser.listCreatedRepositories();
             assertNotNull(repos);
             assertEquals(1, repos.size());
-            assertEquals("repo1", repos.getFirst().getName());
+            assertEquals("repo1", repos.get(0).getName());
         }
     }
 
@@ -171,7 +171,7 @@ class SelfUserTest extends TestBase {
             List<GHRepository> repos = new SelfUser(new Github("test_token"), new JSONObject()).listRepositoriesWithAccess();
             assertNotNull(repos);
             assertEquals(1, repos.size());
-            assertEquals("repo1", repos.getFirst().getName());
+            assertEquals("repo1", repos.get(0).getName());
         }
     }
 

@@ -16,6 +16,7 @@ import org.json.JSONObject;
 import java.net.HttpURLConnection;
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Represents a GitHub organization.
@@ -858,7 +859,7 @@ public class GHOrganisation extends EntityBase {
      * @return a list of GHRepository instances
      */
     public List<GHRepository> getRepositorysWithOpenPullRequests() {
-        return getRepositories().stream().filter(repo -> repo.hasPullRequestsWithState(GHState.OPEN)).toList();
+        return getRepositories().stream().filter(repo -> repo.hasPullRequestsWithState(GHState.OPEN)).collect(Collectors.toList());
     }
 
     /**
